@@ -18,6 +18,15 @@ import UpdateGroupChatModal from "./UpdateGroupChatModal";
 import ScrollableChat from "../ScrollableChat";
 import { toaster } from "../ui/toaster";
 import io from 'socket.io-client';
+
+
+import LottieImport from "lottie-react";
+const Lottie = LottieImport.default || LottieImport;
+import animationData from "../../animations/Chat_typing_indicator.json";
+console.log("Lottie:", Lottie);
+console.log("Animation:", animationData);
+
+
 const ENDPOINT = "http://localhost:5001";
 var socket, selectedChatCompare;
 
@@ -66,7 +75,7 @@ function SingleChat({ fetchAgain, setFetchAgain }) {
     useEffect(() => {
         socket = io(ENDPOINT);
         socket.emit("setup", user);
-        socket.on("connection", () => setSocketConnected(true));
+        socket.on("connected", () => setSocketConnected(true));
         socket.on("typing", () => setIsTyping(true));
         socket.on("stop typing", () => setIsTyping(false));
     }, []);
@@ -87,7 +96,7 @@ function SingleChat({ fetchAgain, setFetchAgain }) {
 
     const sendMessage = async (e) => {
         if (e.key !== "Enter" || !newMessage.trim()) return;
-
+        socket.emit("stop typing", selectedChat._id);
         try {
             const config = {
                 headers: {
@@ -124,6 +133,20 @@ function SingleChat({ fetchAgain, setFetchAgain }) {
 
     const typingHandler = (e) => {
         setNewMessage(e.target.value);
+        if (!typing) {
+            setTyping(true);
+            socket.emit("typing", selectedChat._id);
+        }
+        let lastTypingTime = new Date().getTime();
+        var timerLength = 3000;
+        setTimeout(() => {
+            var timeNow = new Date().getTime();
+            var timeDiff = timeNow - lastTypingTime;
+            if (timeDiff >= timerLength && typing) {
+                socket.emit("stop typing", selectedChat._id);
+                setTyping(false);
+            }
+        }, timerLength);
     };
 
     return (
@@ -204,6 +227,9 @@ function SingleChat({ fetchAgain, setFetchAgain }) {
                         )}
 
                         <Field.Root required>
+                            {isTyping ? <div style={{ width: 120 }}>
+                                <Lottie animationData={animationData} loop />
+                            </div> : <></>}
                             <Input
                                 variant="filled"
                                 bg="#E0E0E0"
