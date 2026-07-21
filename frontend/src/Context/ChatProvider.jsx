@@ -7,22 +7,43 @@ import {
 } from "react";
 import { useHistory } from "react-router-dom";
 const ChatContext = createContext();
+import axios from "axios";
 
 const ChatProvider = ({ children }) => {
   const [user, setUser] = useState();
   const [selectedChat, setSelectedChat] = useState();
   const [chats, setChats] = useState([]);
-
+  const [notification, setNotification] = useState([]);
   const history = useHistory();
+  const fetchNotifications = async (token) => {
+    try {
+      const config = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+
+      const { data } = await axios.get(
+        "/api/notification",
+        config
+      );
+
+      setNotification(data);
+    } catch (error) {
+      console.log("Notification Error:", error);
+    }
+  };
   useEffect(() => {
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     setUser(userInfo);
     if (!userInfo) {
       history.push("/");
+    } else {
+      fetchNotifications(userInfo.token);
     }
   }, [history]);
   return (
-    <ChatContext.Provider value={{ user, setUser, selectedChat, setSelectedChat, chats, setChats }}>
+    <ChatContext.Provider value={{ user, setUser, selectedChat, setSelectedChat, chats, setChats, notification, setNotification }}>
       {children}
     </ChatContext.Provider>
   );

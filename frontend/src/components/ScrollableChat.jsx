@@ -22,20 +22,25 @@ const ScrollableChat = ({ messages = [] }) => {
     return (
         <>
             {messages.map((m, i) => (
+
                 <Box
                     key={m._id}
                     display="flex"
-                    alignItems="center"
+                    justifyContent={
+                        m.sender._id === user._id ? "flex-end" : "flex-start"
+                    }
+                    alignItems="flex-end"
+                    mb={1}
                 >
-                    {(isSameSender(messages, m, i, user?._id) ||
-                        isLastMessage(messages, i, user?._id)) && (
+                    {m.sender._id !== user._id &&
+                        (isSameSender(messages, m, i) ||
+                            isLastMessage(messages, i, user._id)) && (
                             <Image
-                                src={m.sender?.pic}
-                                alt={m.sender?.name}
+                                src={m.sender.pic}
+                                alt={m.sender.name}
                                 boxSize="35px"
                                 borderRadius="full"
-                                mr="4px"
-                                mt="7px"
+                                mr="8px"
                             />
                         )}
 
