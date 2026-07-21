@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { CloseButton, Drawer, Portal, Spinner } from "@chakra-ui/react"
-import { Box, Text, Button, Menu, Input } from "@chakra-ui/react";
+import { Box, Text, Button, Menu, Input, MenuItem, Badge } from "@chakra-ui/react";
 import { FaBell, FaChevronDown, FaSearch } from "react-icons/fa";
 import { ChatState } from "../../Context/ChatProvider";
 import ProfileModel from "./ProfileModel";
@@ -9,9 +9,10 @@ import { toaster } from "../ui/toaster";
 import ChatLoading from "./ChatLoading";
 import UserListItem from "../userAvtar/UserListItem";
 import axios from "axios";
+import { getSender } from "../config/ChatLogics";
 function SideDrawer() {
     const [open, setOpen] = useState(false);
-    const { user, setSelectedChat, chats, setChats } = ChatState();
+    const { user, setSelectedChat, chats, setChats, notification, setNotification } = ChatState();
     const [search, setSearch] = useState("");
     const [searchResult, setSearchResult] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -158,13 +159,46 @@ function SideDrawer() {
                     <Menu.Trigger asChild>
                         <Button variant="ghost">
                             <FaBell size={20} />
+                            {notification.length > 0 && (
+                                <Badge
+                                    position="absolute"
+                                    top="-1"
+                                    right="-1"
+                                    minW="20px"
+                                    h="20px"
+                                    display="flex"
+                                    alignItems="center"
+                                    justifyContent="center"
+                                    borderRadius="full"
+                                    bg="red.500"
+                                    color="white"
+                                    fontSize="10px"
+                                    fontWeight="bold"
+                                    boxShadow="md"
+                                >
+                                    {notification.length > 99 ? "99+" : notification.length}
+                                </Badge>
+                            )}
                         </Button>
                     </Menu.Trigger>
 
                     <Menu.Positioner>
                         <Menu.Content>
                             <Menu.Item value="notifications">
-                                No New Notifications
+                                {!notification.length && "No New Notifications"}
+                                {notification.map((notify) => (
+                                    <Menu.Item key={notify._id} onClick={() => {
+                                        setSelectedChat(notify.chat);
+                                        setNotification(notification.filter((n) => n !== notify));
+                                    }
+                                    }>
+                                        {
+                                            notify.chat.isGroupChat
+                                                ? `New Message in ${notify.chat.chatName}`
+                                                : `New Message from ${getSender(user, notify.chat.users)}`
+                                        }
+                                    </Menu.Item>
+                                ))}
                             </Menu.Item>
                         </Menu.Content>
                     </Menu.Positioner>

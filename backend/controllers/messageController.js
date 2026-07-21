@@ -2,6 +2,7 @@ const asyncHandler = require("express-async-handler");
 const Message = require("../models/messageModel");
 const User = require("../models/userModel");
 const Chat = require("../models/chatModel");
+const Notification = require("../models/notificationModel");
 
 const sendMessage = asyncHandler(async (req, res) => {
   const { content, chatId } = req.body;
@@ -23,7 +24,25 @@ const sendMessage = asyncHandler(async (req, res) => {
       path: "chat.users",
       select: "name pic email",
     });
-    await Chat.findByIdAndUpdate(req.body.childId, {
+    const chat = message.chat;
+
+    for (const user of chat.users) {
+      // Don't create notification for sender
+      if (user._id.toString() === req.user._id.toString()) {
+        continue;
+      }
+
+      await Notification.create({
+        recipient: user._id,
+        sender: req.user._id,
+        chat: chat._id,
+        message: message._id,
+      });
+    }
+    // await Chat.findByIdAndUpdate(req.body.childId, {
+    //   latestMessage: message,
+    // });
+    await Chat.findByIdAndUpdate(chatId, {
       latestMessage: message,
     });
     res.json(message);

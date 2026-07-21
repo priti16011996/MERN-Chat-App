@@ -9,6 +9,9 @@ const connectDB = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const messageRoutes = require("./routes/messageRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const User = require("./models/userModel");
+
 app.use(express.json());
 connectDB();
 
@@ -19,6 +22,7 @@ app.get("/", (req, res) => {
 app.use("/api/user", userRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/message", messageRoutes);
+app.use("/api/notification", notificationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
@@ -37,8 +41,21 @@ const io = require("socket.io")(server, {
 io.on("connection", (socket) => {
   console.log("connected to socket.io");
 
-  socket.on("setup", (userData) => {
+  // socket.on("setup", (userData) => {
+  //   socket.join(userData._id);
+  //   socket.emit("connected");
+  // });
+  socket.on("setup", async (userData) => {
+    socket.userId = userData._id;
+
     socket.join(userData._id);
+
+    await User.findByIdAndUpdate(userData._id, {
+      isOnline: true,
+    });
+
+    io.emit("user online", userData._id);
+
     socket.emit("connected");
   });
 
@@ -59,8 +76,23 @@ io.on("connection", (socket) => {
     });
   });
 
-  socket.off("setup", () => {
+  // socket.off("setup", () => {
+  //   console.log("USER DISCONNECTED");
+  //   socket.leave(userData._id);
+  // });
+  socket.on("disconnect", async () => {
+    if (!socket.userId) return;
+
+    await User.findByIdAndUpdate(socket.userId, {
+      isOnline: false,
+      lastSeen: new Date(),
+    });
+
+    io.emit("user offline", {
+      userId: socket.userId,
+      lastSeen: new Date(),
+    });
+
     console.log("USER DISCONNECTED");
-    socket.leave(userData._id);
   });
 });
