@@ -7,7 +7,8 @@ import {
 } from "react";
 import { useHistory } from "react-router-dom";
 const ChatContext = createContext();
-import axios from "axios";
+//import axios from "axios";
+import api from "../config/axios.jsx";
 
 const ChatProvider = ({ children }) => {
   const [user, setUser] = useState();
@@ -23,7 +24,7 @@ const ChatProvider = ({ children }) => {
         },
       };
 
-      const { data } = await axios.get(
+      const { data } = await api.get(
         "/api/notification",
         config
       );

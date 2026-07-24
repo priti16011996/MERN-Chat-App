@@ -9,7 +9,8 @@ import {
     For
 } from "@chakra-ui/react";
 import { toaster } from "../ui/toaster";
-import axios from "axios";
+//import axios from "axios";
+import api from "../../config/axios";
 import { useHistory } from "react-router-dom";
 
 function Signup() {
@@ -22,6 +23,7 @@ function Signup() {
     const [pic, setPic] = useState("");
     const [loading, setLoading] = useState(false);
     const history = useHistory();
+    const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
     const postDetails = (Image) => {
         setLoading(true);
         if (Image === undefined) {
@@ -37,9 +39,13 @@ function Signup() {
             const data = new FormData();
             data.append("file", Image);
             data.append("upload_preset", "CHAT-APP");
-            data.append("cloud_name", "dva9r5e2p");
-            fetch("https://api.cloudinary.com/v1_1/dva9r5e2p/image/upload", {
-                method: "post",
+            data.append("cloud_name", "cloudName");
+            // fetch("https://api.cloudinary.com/v1_1/*******/image/upload", {
+            //     method: "post",
+            //     body: data,
+            // })
+            fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+                method: "POST",
                 body: data,
             })
                 .then((res) => res.json())
@@ -98,7 +104,7 @@ function Signup() {
                 }
             };
 
-            const { data } = await axios.post(
+            const { data } = await api.post(
                 "/api/user",
                 { name, email, password, pic },
                 config

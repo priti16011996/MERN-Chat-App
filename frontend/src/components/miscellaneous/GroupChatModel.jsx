@@ -10,7 +10,8 @@ import {
 } from "@chakra-ui/react";
 import { toaster } from "../ui/toaster";
 import { ChatState } from "../../Context/ChatProvider";
-import axios from "axios";
+//import axios from "axios";
+import api from "../../config/axios";
 import UserListItem from "../userAvtar/UserListItem";
 import UserBadgeItem from "../userAvtar/UserBadgeItem";
 
@@ -41,7 +42,7 @@ const GroupChatModals = ({ children }) => {
                     Authorization: `Bearer ${user.token}`,
                 }
             }
-            const { data } = await axios.post("/api/chat/group", {
+            const { data } = await api.post("/api/chat/group", {
                 name: groupChatName,
                 users: JSON.stringify(selectedUsers.map((u) => u._id))
             },
@@ -89,7 +90,7 @@ const GroupChatModals = ({ children }) => {
                 },
             };
 
-            const { data } = await axios.get(
+            const { data } = await api.get(
                 `/api/user?search=${search}`,
                 config
             );
