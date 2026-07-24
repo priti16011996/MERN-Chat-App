@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { ChatState } from '../../Context/ChatProvider';
-import axios from 'axios';
+//import axios from 'axios';
+import api from "../../config/axios";
 import { toaster } from "../ui/toaster";
 import { Box, Button, Stack, Text } from '@chakra-ui/react';
 import ChatLoading from './ChatLoading';
@@ -18,7 +19,7 @@ function MyChats({ fetchAgain }) {
                     Authorization: `Bearer ${user.token}`,
                 },
             };
-            const { data } = await axios.get("/api/chat", config);
+            const { data } = await api.get("/api/chat", config);
             //console.log(data);
             setChats(data);
         } catch (error) {

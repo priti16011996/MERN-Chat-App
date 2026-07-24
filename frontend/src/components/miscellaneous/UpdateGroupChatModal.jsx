@@ -15,7 +15,8 @@ import { ChatState } from "../../Context/ChatProvider";
 import { toaster } from "../ui/toaster";
 import UserBadgeItem from "../userAvtar/UserBadgeItem";
 import { config } from "dotenv";
-import axios from "axios";
+//import axios from "axios";
+import api from "../../config/axios";
 import UserListItem from "../userAvtar/UserListItem";
 
 const UpdateGroupChatModal = ({ children, fetchAgain, setFetchAgain, fetchMessages }) => {
@@ -44,7 +45,7 @@ const UpdateGroupChatModal = ({ children, fetchAgain, setFetchAgain, fetchMessag
                     Authorization: `Bearer ${user.token}`,
                 },
             };
-            const { data } = await axios.put(
+            const { data } = await api.put(
                 "/api/chat/groupremove",
                 {
                     chatId: selectedChat._id,
@@ -94,7 +95,7 @@ const UpdateGroupChatModal = ({ children, fetchAgain, setFetchAgain, fetchMessag
                     Authorization: `Bearer ${user.token}`,
                 },
             };
-            const { data } = await axios.put(
+            const { data } = await api.put(
                 "/api/chat/groupadd",
                 {
                     chatId: selectedChat._id,
@@ -136,7 +137,7 @@ const UpdateGroupChatModal = ({ children, fetchAgain, setFetchAgain, fetchMessag
                     Authorization: `Bearer ${user.token}`,
                 },
             };
-            const { data } = await axios.put(
+            const { data } = await api.put(
                 "/api/chat/rename",
                 {
                     chatId: selectedChat._id,
@@ -182,7 +183,7 @@ const UpdateGroupChatModal = ({ children, fetchAgain, setFetchAgain, fetchMessag
                 },
             };
 
-            const { data } = await axios.get(
+            const { data } = await api.get(
                 `/api/user?search=${search}`,
                 config
             );
