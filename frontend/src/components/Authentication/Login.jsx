@@ -7,7 +7,8 @@ import {
     Button,
 } from "@chakra-ui/react";
 import { toaster } from "../ui/toaster";
-import axios from "axios";
+//import axios from "axios";
+import api from "../../config/axios";
 import { useHistory } from "react-router-dom";
 
 function Login() {
@@ -35,7 +36,7 @@ function Login() {
                 }
             };
 
-            const { data } = await axios.post(
+            const { data } = await api.post(
                 "/api/user/login",
                 { email, password },
                 config

@@ -8,7 +8,8 @@ import { useHistory } from "react-router-dom";
 import { toaster } from "../ui/toaster";
 import ChatLoading from "./ChatLoading";
 import UserListItem from "../userAvtar/UserListItem";
-import axios from "axios";
+//import axios from "axios";
+import api from "../../config/axios";
 import { getSender } from "../config/ChatLogics";
 function SideDrawer() {
     const [open, setOpen] = useState(false);
@@ -41,7 +42,7 @@ function SideDrawer() {
                     Authorization: `Bearer ${user.token}`,
                 },
             };
-            const { data } = await axios.get(`/api/user?search=${search}`, config);
+            const { data } = await api.get(`/api/user?search=${search}`, config);
             //if (!chats.find((c) => c._id === data._id)) setChats([data, ...chats]);
             setLoading(false);
             setSearchResult(data);
@@ -68,7 +69,7 @@ function SideDrawer() {
                     Authorization: `Bearer ${user.token}`,
                 },
             };
-            const { data } = await axios.post("/api/chat", { userId }, config);
+            const { data } = await api.post("/api/chat", { userId }, config);
             if (!chats?.find((c) => c._id === data._id)) setChats([data, ...chats]);
             setSelectedChat(data);
             setLoadingChat(false);

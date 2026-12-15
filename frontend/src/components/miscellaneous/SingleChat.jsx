@@ -10,7 +10,8 @@ import {
 } from "@chakra-ui/react";
 import { ArrowLeft } from "lucide-react";
 import { FaEye } from "react-icons/fa";
-import axios from "axios";
+//import axios from "axios";
+import api from "../../config/axios";
 
 import { getSender, getSenderFull } from "../config/chatLogics";
 import ProfileModel from "./ProfileModel";
@@ -51,7 +52,7 @@ function SingleChat({ fetchAgain, setFetchAgain }) {
                 },
             };
 
-            const { data } = await axios.get(
+            const { data } = await api.get(
                 `/api/message/${selectedChat._id}`,
                 config
             );
@@ -111,7 +112,7 @@ function SingleChat({ fetchAgain, setFetchAgain }) {
             const messageToSend = newMessage;
             setNewMessage("");
 
-            const { data } = await axios.post(
+            const { data } = await api.post(
                 "/api/message",
                 {
                     content: messageToSend,
