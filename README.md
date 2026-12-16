@@ -305,7 +305,7 @@ npm run dev
 Project is in devlopment phase so URL is not available 
 
 ```text
-https://your-chat-app-url.com
+[https://your-chat-app-url.com](https://mern-chat-app-frontend-dsxm.onrender.com)
 ```
 
 ---
