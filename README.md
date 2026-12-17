@@ -3,9 +3,18 @@
 A modern real-time chat application built using the **MERN Stack (MongoDB, Express.js, React.js, Node.js)** and **Socket.IO**. Talk-A-Tive enables users to communicate seamlessly through one-to-one and group conversations with real-time messaging, notifications, image sharing, emoji support, and typing indicators.
 
 ---
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/2a95dcf8-2a9c-45e4-89a7-f6968d24bf87" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/ae6e5d30-fdc7-44c5-8cd9-f3bb6609c20a" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/1bcc6ec3-98fd-4905-bf7d-ea6779b5d1af" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6755a76a-4ef2-4f07-a420-5e4a8802e443" />
+
+
+
 ## 🌍 Live Demo
 
 🚀 **[Try Talk-A-Tive](https://mern-chat-app-frontend-dsxm.onrender.com)**
+
+
 ## 📖 Overview
 
 Talk-A-Tive is a full-stack real-time messaging platform designed to provide a smooth and interactive communication experience. The application allows users to connect instantly through private and group chats while receiving real-time updates and notifications.
